@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerAI - Student Skill Assessment</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: #fff;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.15), transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(150, 0, 255, 0.2), transparent 25%),
+        linear-gradient(135deg, #050816, #0b1026, #111a3b);
+    overflow-x: hidden;
+}
+
+/* Animated background */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: pink(3px);
+    opacity: 0.25;
+    animation: float 10s infinite ease-in-out;
+}
+
+.circle:nth-child(1) {
+    width: 220px;
+    height: 220px;
+    background: #00eaff;
+    left: -70px;
+    top: 100px;
+}
+
+.circle:nth-child(2) {
+    width: 300px;
+    height: 300px;
+    background: #8b5cf6;
+    right: -100px;
+    top: 200px;
+    animation-delay: 2s;
+}
+
+.circle:nth-child(3) {
+    width: 180px;
+    height: 180px;
+    background: #00ff99;
+    left: 40%;
+    bottom: -70px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(-50px) translateX(30px);
+    }
+}
+
+/* Navbar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(18px);
+    background: rgba(5, 8, 22, 0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #00eaff;
+}
+
+nav button {
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    padding: 9px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #00eaff;
+    color: #05101d;
+}
+
+/* Hero */
+.hero {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid rgba(0,234,255,0.4);
+    background: rgba(0,234,255,0.08);
+    color: #00eaff;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 25px rgba(0,234,255,0.25);
+    }
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #fff, #00eaff, #b77cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: #c8d0e8;
+    font-size: 19px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+}
+
+.start-btn {
+    margin-top: 35px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #00eaff, #7c4dff);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(0,234,255,0.25);
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 45px rgba(0,234,255,0.45);
+}
+
+/* Main */
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #9fa9c5;
+}
+
+/* Form */
+.form-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    margin-bottom: 70px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #dce3f5;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.25);
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+select option {
+    color: black;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 15px rgba(0,234,255,0.12);
+}
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    gap: 10px;
+}
+
+.interest {
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    color: #b9c3dd;
+    transition: 0.25s;
+}
+
+.interest:hover {
+    border-color: #00eaff;
+}
+
+.interest.active {
+    background: rgba(0,234,255,0.18);
+    color: #00eaff;
+    border-color: #00eaff;
+    transform: translateY(-2px);
+}
+
+.submit-area {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.analyze-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #00eaff, #8b5cf6);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Loading */
+.loading {
+    display: none;
+    text-align: center;
+    padding: 50px;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    margin: auto;
+    border: 5px solid rgba(255,255,255,0.1);
+    border-top: 5px solid #00eaff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Result */
+#resultSection {
+    display: none;
+    padding-bottom: 80px;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.result-header h2 {
+    font-size: 42px;
+}
+
+.result-header span {
+    color: #00eaff;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 28px;
+    backdrop-filter: blur(18px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,234,255,0.4);
+}
+
+.card h3 {
+    color: #00eaff;
+    margin-bottom: 18px;
+}
+
+.career-card {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.career-name {
+    font-size: 35px;
+    font-weight: 800;
+    margin: 15px 0;
+    background: linear-gradient(90deg,#00eaff,#b77cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.score-container {
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.score-bar {
+    width: 100%;
+    height: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.score-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg,#00eaff,#8b5cf6);
+    transition: width 2s ease;
+}
+
+.score-number {
+    font-size: 28px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Roadmap */
+.roadmap {
+    position: relative;
+    padding-left: 30px;
+}
+
+.roadmap::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #00eaff;
+}
+
+.step {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 15px #00eaff;
+}
+
+.step h4 {
+    color: white;
+}
+
+.step p {
+    color: #9fa9c5;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+/* Skills */
+.skill-item {
+    margin: 18px 0;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.mini-bar {
+    height: 9px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.mini-fill {
+    height: 100%;
+    width: 0;
+    background: #00eaff;
+    transition: width 1.5s;
+}
+
+/* Chat */
+.chat-box {
+    grid-column: 1 / -1;
+}
+
+.chat-window {
+    height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    line-height: 1.5;
+}
+
+.bot {
+    background: rgba(0,234,255,0.1);
+    border: 1px solid rgba(0,234,255,0.15);
+}
+
+.user {
+    background: rgba(139,92,246,0.2);
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.chat-input button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #00eaff;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #8f99b5;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    padding: 15px 20px;
+    background: #0e1930;
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    display: none;
+    z-index: 500;
+}
+
+/* Mobile */
+@media(max-width: 750px) {
+    .form-grid,
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group.full,
+    .career-card,
+    .chat-box {
+        grid-column: auto;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<nav>
+    <div class="logo">Career<span>AI</span> ✦</div>
+    <button onclick="resetData()">Reset</button>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">🤖 AI-Powered Career Intelligence</div>
+
+        <h1>Discover Your Future.</h1>
+
+        <p>
+            Assess your skills, discover your strengths and get a
+            personalized career roadmap designed for your future.
+        </p>
+
+        <button class="start-btn"
+                onclick="document.getElementById('assessment').scrollIntoView()">
+            Start My Assessment →
+        </button>
+
+    </div>
+
+</section>
+
+
+<main class="container">
+
+<section id="assessment">
+
+    <div class="section-title">
+        <h2>Student Skill Assessment</h2>
+        <p>Tell CareerAI a little about yourself.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>👤 Full Name</label>
+                <input id="name" type="text" placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label>🎂 Age</label>
+                <input id="age" type="number" min="10" max="100"
+                       placeholder="Enter your age">
+            </div>
+
+            <div class="input-group">
+                <label>🎓 Education</label>
+
+                <select id="education">
+                    <option value="">Select education</option>
+                    <option>10th Standard</option>
+                    <option>12th Standard</option>
+                    <option>Diploma</option>
+                    <option>B.Tech / B.E.</option>
+                    <option>BCA</option>
+                    <option>B.Sc</option>
+                    <option>MCA</option>
+                    <option>M.Tech</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>💻 Programming Level</label>
+
+                <select id="programming">
+                    <option value="">Select level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                </select>
+            </div>
+
+            <div class="input-group full">
+                <label>✨ What do you enjoy doing?</label>
+
+                <select id="enjoy">
+                    <option value="">Choose what you enjoy</option>
+                    <option value="coding">Coding & Building Things</option>
+                    <option value="design">Design & Creativity</option>
+                    <option value="data">Working With Data</option>
+                    <option value="problem">Solving Problems</option>
+                    <option value="communication">Communication & Leadership</option>
+                    <option value="research">Research & Learning</option>
+                    <option value="business">Business & Entrepreneurship</option>
+                </select>
+            </div>
+
+            <div class="input-group full">
+
+                <label>🎯 Select Your Interests</label>
+
+                <div class="interests">
+
+                    <div class="interest" data-interest="Artificial Intelligence">
+                        🤖 AI
+                    </div>
+
+                    <div class="interest" data-interest="Web Development">
+                        🌐 Web
+                    </div>
+
+                    <div class="interest" data-interest="Data Science">
+                        📊 Data
+                    </div>
+
+                    <div class="interest" data-interest="Cyber Security">
+                        🔐 Cybersecurity
+                    </div>
+
+                    <div class="interest" data-interest="App Development">
+                        📱 Apps
+                    </div>
+
+                    <div class="interest" data-interest="UI/UX Design">
+                        🎨 UI/UX
+                    </div>
+
+                    <div class="interest" data-interest="Robotics">
+                        🤖 Robotics
+                    </div>
+
+                    <div class="interest" data-interest="Cloud Computing">
+                        ☁️ Cloud
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="input-group full">
+
+                <label>📧 Gmail / Google Account</label>
+
+                <input id="email"
+                       type="email"
+                       placeholder="example@gmail.com">
+
+                <small style="color:#8f99b5;margin-top:7px;">
+                    Your entered information is stored locally in this browser.
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="submit-area">
+
+            <button class="analyze-btn"
+                    onclick="analyzeStudent()">
+                🚀 Analyze My Skills
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="loading" id="loading">
+
+    <div class="loader"></div>
+
+    <h3 style="margin-top:20px;">
+        CareerAI is analyzing your profile...
+    </h3>
+
+    <p style="color:#8f99b5;margin-top:8px;">
+        Finding your strengths and career possibilities
+    </p>
+
+</div>
+
+
+<section id="resultSection">
+
+    <div class="result-header">
+
+        <div class="badge">✨ Personalized AI Result</div>
+
+        <h2>
+            Hello, <span id="resultName"></span>!
+        </h2>
+
+        <p style="color:#9fa9c5;margin-top:10px;">
+            Here is your personalized career intelligence report.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+
+        <!-- Career -->
+        <div class="card career-card">
+
+            <h3>🚀 Recommended Career</h3>
+
+            <div class="career-name" id="careerName">
+                AI Engineer
+            </div>
+
+            <p id="careerDescription"
+               style="color:#b7c0d9;line-height:1.6;">
+            </p>
+
+            <div class="score-container">
+
+                <div class="score-bar">
+                    <div class="score-fill" id="scoreFill"></div>
+                </div>
+
+                <div class="score-number">
+                    <span id="scoreNumber">0</span>% Career Match
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Profile -->
+        <div class="card">
+
+            <h3>🧠 Your Profile</h3>
+
+            <p id="profileText"
+               style="color:#b7c0d9;line-height:1.8;">
+            </p>
+
+        </div>
+
+
+        <!-- Skills -->
+        <div class="card">
+
+            <h3>📈 Skill Analysis</h3>
+
+            <div class="skill-item">
+
+                <div class="skill-info">
+                    <span>Programming</span>
+                    <span id="programScore">0%</span>
+                </div>
+
+                <div class="mini-bar">
+                    <div class="mini-fill" id="programBar"></div>
+                </div>
+
+            </div>
+
+            <div class="skill-item">
+
+                <div class="skill-info">
+                    <span>Problem Solving</span>
+                    <span id="problemScore">0%</span>
+                </div>
+
+                <div class="mini-bar">
+                    <div class="mini-fill" id="problemBar"></div>
+                </div>
+
+            </div>
+
+            <div class="skill-item">
+
+                <div class="skill-info">
+                    <span>Career Potential</span>
+                    <span id="potentialScore">0%</span>
+                </div>
+
+                <div class="mini-bar">
+                    <div class="mini-fill" id="potentialBar"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Roadmap -->
+        <div class="card career-card">
+
+            <h3>🗺️ Your Career Roadmap</h3>
+
+            <div class="roadmap" id="roadmap"></div>
+
+        </div>
+
+
+        <!-- Strengths -->
+        <div class="card">
+
+            <h3>💎 Your Strengths</h3>
+
+            <div id="strengths"
+                 style="line-height:2;color:#c7d0e5;">
+            </div>
+
+        </div>
+
+
+        <!-- Suggestions -->
+        <div class="card">
+
+            <h3>⚡ Recommended Next Steps</h3>
+
+            <div id="nextSteps"
+                 style="line-height:2;color:#c7d0e5;">
+            </div>
+
+        </div>
+
+
+        <!-- Chat -->
+        <div class="card chat-box">
+
+            <h3>🤖 CareerAI Assistant</h3>
+
+            <div class="chat-window" id="chatWindow">
+
+                <div class="message bot">
+                    👋 Hi! I'm CareerAI. Ask me about your recommended
+                    career, skills, roadmap, projects or learning path.
+                </div>
+
+            </div>
+
+            <div class="chat-input">
+
+                <input id="chatInput"
+                       type="text"
+                       placeholder="Ask CareerAI something..."
+                       onkeydown="if(event.key==='Enter') sendMessage()">
+
+                <button onclick="sendMessage()">Send</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <p>CareerAI © 2026 | AI-Based Student Skill Assessment & Career Recommendation</p>
+</footer>
+
+
+<div class="notification" id="notification"></div>
+
+
+<script>
+
+/* ==========================================
+   INTEREST SELECTION
+========================================== */
+
+let selectedInterests = [];
+
+document.querySelectorAll(".interest").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        const interest = item.dataset.interest;
+
+        if (selectedInterests.includes(interest)) {
+
+            selectedInterests =
+                selectedInterests.filter(i => i !== interest);
+
+            item.classList.remove("active");
+
+        } else {
+
+            selectedInterests.push(interest);
+
+            item.classList.add("active");
+        }
+
+    });
+
+});
+
+
+/* ==========================================
+   CAREER DATABASE
+========================================== */
+
+const careers = {
+
+    "Artificial Intelligence": {
+        name: "AI / Machine Learning Engineer",
+        description:
+            "You show strong potential for intelligent systems, automation and machine learning.",
+        roadmap: [
+            ["Foundation", "Learn Python, mathematics and programming fundamentals."],
+            ["Data Skills", "Learn NumPy, Pandas and data visualization."],
+            ["Machine Learning", "Study regression, classification and model evaluation."],
+            ["Deep Learning", "Explore neural networks and modern AI concepts."],
+            ["Projects", "Build AI projects and publish them in your portfolio."],
+            ["Career", "Apply for internships and entry-level AI opportunities."]
+        ]
+    },
+
+    "Web Development": {
+        name: "Full Stack Web Developer",
+        description:
+            "Your interests indicate strong potential for creating websites and web applications.",
+        roadmap: [
+            ["HTML & CSS", "Master website structure, styling and responsive design."],
+            ["JavaScript", "Learn programming logic and interactive web applications."],
+            ["Frontend", "Explore React or another modern frontend framework."],
+            ["Backend", "Learn Node.js, databases and APIs."],
+            ["Projects", "Create real-world websites and applications."],
+            ["Career", "Build a portfolio and apply for internships."]
+        ]
+    },
+
+    "Data Science": {
+        name: "Data Scientist / Data Analyst",
+        description:
+            "Your profile indicates potential for finding patterns and insights from data.",
+        roadmap: [
+            ["Python", "Learn Python programming fundamentals."],
+            ["Statistics", "Study statistics and probability."],
+            ["Data Analysis", "Learn Pandas, NumPy and visualization."],
+            ["Machine Learning", "Learn predictive modelling."],
+            ["Projects", "Analyze real-world datasets."],
+            ["Career", "Build a data portfolio and apply for internships."]
+        ]
+    },
+
+    "Cyber Security": {
+        name: "Cybersecurity Analyst",
+        description:
+            "You may enjoy protecting systems, investigating problems and understanding technology.",
+        roadmap: [
+            ["Computer Basics", "Learn operating systems and computer networks."],
+            ["Networking", "Study TCP/IP, DNS and network security."],
+            ["Security", "Learn authentication and common security concepts."],
+            ["Practice", "Use legal cybersecurity learning environments."],
+            ["Projects", "Create security-related educational projects."],
+            ["Career", "Prepare for internships and security roles."]
+        ]
+    },
+
+    "App Development": {
+        name: "Mobile App Developer",
+        description:
+            "Your profile suggests potential for creating useful mobile applications.",
+        roadmap: [
+            ["Programming", "Strengthen programming fundamentals."],
+            ["Mobile Basics", "Learn Android or cross-platform development."],
+            ["UI", "Learn mobile interface design."],
+            ["Backend", "Understand APIs and databases."],
+            ["Projects", "Build useful mobile applications."],
+            ["Career", "Create a portfolio and seek internships."]
+        ]
+    },
+
+    "UI/UX Design": {
+        name: "UI/UX Designer",
+        description:
+            "Your creativity and interest profile indicate potential in digital product design.",
+        roadmap: [
+            ["Design Basics", "Learn typography, spacing, color and composition."],
+            ["UX", "Understand users and design thinking."],
+            ["Tools", "Practice with Figma or similar design tools."],
+            ["Prototypes", "Create interactive prototypes."],
+            ["Projects", "Design complete app and website experiences."],
+            ["Career", "Build a professional design portfolio."]
+        ]
+    },
+
+    "Robotics": {
+        name: "Robotics Engineer",
+        description:
+            "Your interests suggest potential in automation, hardware and intelligent machines.",
+        roadmap: [
+            ["Programming", "Learn C/C++ or Python."],
+            ["Electronics", "Understand sensors and microcontrollers."],
+            ["Robotics", "Learn basic robot control concepts."],
+            ["Automation", "Work with motors and sensors."],
+            ["Projects", "Build educational robotics projects."],
+            ["Career", "Explore robotics internships and competitions."]
+        ]
+    },
+
+    "Cloud Computing": {
+        name: "Cloud / DevOps Engineer",
+        description:
+            "You may enjoy systems, infrastructure and modern cloud technologies.",
+        roadmap: [
+            ["Linux", "Learn Linux and command-line fundamentals."],
+            ["Networking", "Understand computer networking."],
+            ["Cloud", "Learn cloud computing fundamentals."],
+            ["Containers", "Explore Docker and deployment concepts."],
+            ["Projects", "Deploy your own applications."],
+            ["Career", "Build cloud projects and seek internships."]
+        ]
+    }
+
+};
+
+
+/* ==========================================
+   ANALYZE STUDENT
+========================================== */
+
+function analyzeStudent() {
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const age =
+        document.getElementById("age").value;
+
+    const education =
+        document.getElementById("education").value;
+
+    const programming =
+        document.getElementById("programming").value;
+
+    const enjoy =
+        document.getElementById("enjoy").value;
+
+    const email =
+        document.getElementById("email").value.trim();
+
+
+    if (!name || !age || !education ||
+        !programming || !enjoy || !email) {
+
+        showNotification("⚠️ Please complete all fields.");
+
+        return;
+    }
+
+
+    if (!email.includes("@")) {
+
+        showNotification("⚠️ Please enter a valid email.");
+
+        return;
+    }
+
+
+    if (selectedInterests.length === 0) {
+
+        showNotification("⚠️ Please select at least one interest.");
+
+        return;
+    }
+
+
+    const student = {
+        name,
+        age,
+        education,
+        programming,
+        enjoy,
+        email,
+        interests: selectedInterests,
+        date: new Date().toLocaleString()
+    };
+
+
+    /* Save data in browser */
+
+    localStorage.setItem(
+        "careerAIStudent",
+        JSON.stringify(student)
+    );
+
+
+    document.getElementById("loading").style.display = "block";
+
+
+    setTimeout(() => {
+
+        document.getElementById("loading").style.display = "none";
+
+        generateResult(student);
+
+        document.getElementById("resultSection").style.display = "block";
+
+        document.getElementById("resultSection")
+            .scrollIntoView({behavior:"smooth"});
+
+    }, 1800);
+
+}
+
+
+/* ==========================================
+   GENERATE RESULT
+========================================== */
+
+function generateResult(student) {
+
+    document.getElementById("resultName").textContent =
+        student.name;
+
+
+    let bestInterest =
+        student.interests[0];
+
+
+    /* Select strongest career */
+
+    const priority = [
+        "Artificial Intelligence",
+        "Web Development",
+        "Data Science",
+        "Cyber Security",
+        "App Development",
+        "UI/UX Design",
+        "Robotics",
+        "Cloud Computing"
+    ];
+
+
+    for (let interest of priority) {
+
+        if (student.interests.includes(interest)) {
+
+            bestInterest = interest;
+            break;
+
+        }
+
+    }
+
+
+    const career = careers[bestInterest];
+
+
+    document.getElementById("careerName").textContent =
+        career.name;
+
+    document.getElementById("careerDescription").textContent =
+        career.description;
+
+
+    /* Score calculation */
+
+    let score = 55;
+
+    if (student.programming === "Intermediate")
+        score += 10;
+
+    if (student.programming === "Advanced")
+        score += 18;
+
+    if (student.programming === "Expert")
+        score += 22;
+
+    score += Math.min(student.interests.length * 3, 15);
+
+
+    if (student.enjoy === "coding" ||
+        student.enjoy === "problem" ||
+        student.enjoy === "data")
+        score += 5;
+
+
+    score = Math.min(score, 98);
+
+
+    setTimeout(() => {
+
+        document.getElementById("scoreFill")
+            .style.width = score + "%";
+
+        animateNumber("scoreNumber", score);
+
+    }, 300);
+
+
+    /* Skill values */
+
+    let programmingScore = 30;
+
+    if (student.programming === "Beginner")
+        programmingScore = 40;
+
+    if (student.programming === "Intermediate")
+        programmingScore = 65;
+
+    if (student.programming === "Advanced")
+        programmingScore = 82;
+
+    if (student.programming === "Expert")
+        programmingScore = 95;
+
+
+    const problemScore =
+        student.enjoy === "problem" ? 90 : 70;
+
+    const potentialScore =
+        Math.min(score + 3, 99);
+
+
+    setTimeout(() => {
+
+        setSkill("programBar",
+                 "programScore",
+                 programmingScore);
+
+        setSkill("problemBar",
+                 "problemScore",
+                 problemScore);
+
+        setSkill("potentialBar",
+                 "potentialScore",
+                 potentialScore);
+
+    }, 400);
+
+
+    /* Profile */
+
+    document.getElementById("profileText").innerHTML =
+
+        `🎓 <b>Education:</b> ${student.education}<br>
+         💻 <b>Programming:</b> ${student.programming}<br>
+         ✨ <b>Enjoys:</b> ${formatEnjoy(student.enjoy)}<br>
+         🎯 <b>Interests:</b> ${student.interests.join(", ")}<br>
+         📧 <b>Account:</b> ${student.email}`;
+
+
+    /* Roadmap */
+
+    let roadmapHTML = "";
+
+    career.roadmap.forEach((step, index) => {
+
+        roadmapHTML += `
+            <div class="step">
+                <h4>Step ${index + 1}: ${step[0]}</h4>
+                <p>${step[1]}</p>
+            </div>
+        `;
+
+    });
+
+
+    document.getElementById("roadmap").innerHTML =
+        roadmapHTML;
+
+
+    /* Strengths */
+
+    let strengths = [
+        "🌟 Willingness to learn",
+        "🧠 Technology awareness",
+        "🚀 Career exploration mindset",
+        "💡 Potential for project-based learning"
+    ];
+
+
+    if (student.enjoy === "coding")
+        strengths.push("💻 Interest in programming");
+
+    if (student.enjoy === "design")
+        strengths.push("🎨 Creative thinking");
+
+    if (student.enjoy === "problem")
+        strengths.push("🧩 Problem-solving mindset");
+
+    if (student.enjoy === "communication")
+        strengths.push("🗣️ Communication potential");
+
+    if (student.enjoy === "data")
+        strengths.push("📊 Analytical thinking");
+
+
+    document.getElementById("strengths").innerHTML =
+        strengths.map(x => `<div>${x}</div>`).join("");
+
+
+    /* Next steps */
+
+    const nextSteps = [
+        "📚 Spend 30–60 minutes learning every day.",
+        "🛠️ Build small practical projects.",
+        "📂 Create a project portfolio.",
+        "🏆 Participate in hackathons and coding activities.",
+        "🌐 Learn one career-relevant technology at a time.",
+        "🎯 Review your career progress every month."
+    ];
+
+
+    document.getElementById("nextSteps").innerHTML =
+        nextSteps.map(x => `<div>${x}</div>`).join("");
+
+
+    /* Update chatbot */
+
+    document.getElementById("chatWindow").innerHTML = `
+
+        <div class="message bot">
+            👋 Hello ${student.name}! I'm your CareerAI assistant.
+        </div>
+
+        <div class="message bot">
+            🎯 Based on your profile, I recommend
+            <b>${career.name}</b>.
+        </div>
+
+        <div class="message bot">
+            Ask me things like:
+            <br><br>
+            • What should I learn first?
+            <br>
+            • What projects should I build?
+            <br>
+            • Explain my career roadmap
+            <br>
+            • How can I improve my skills?
+        </div>
+    `;
+
+}
+
+
+/* ==========================================
+   CHATBOT
+========================================== */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById("chatInput");
+
+    const message =
+        input.value.trim();
+
+    if (!message) return;
+
+
+    const chat =
+        document.getElementById("chatWindow");
+
+
+    chat.innerHTML += `
+        <div class="message user">
+            ${escapeHTML(message)}
+        </div>
+    `;
+
+
+    input.value = "";
+
+
+    const student =
+        JSON.parse(localStorage.getItem("careerAIStudent"));
+
+
+    let reply =
+        getAIReply(message, student);
+
+
+    setTimeout(() => {
+
+        chat.innerHTML += `
+            <div class="message bot">
+                ${reply}
+            </div>
+        `;
+
+        chat.scrollTop = chat.scrollHeight;
+
+    }, 600);
+
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* ==========================================
+   AI-STYLE RESPONSE ENGINE
+========================================== */
+
+function getAIReply(message, student) {
+
+    if (!student) {
+
+        return "Please complete your assessment first so I can personalize my advice. 😊";
+
+    }
+
+
+    const text = message.toLowerCase();
+
+
+    const interests =
+        student.interests.join(", ");
+
+
+    let career =
+        careers[student.interests[0]]?.name ||
+        "Technology Professional";
+
+
+    if (
+        text.includes("roadmap") ||
+        text.includes("path") ||
+        text.includes("learn")
+    ) {
+
+        return `
+            🗺️ Your recommended path is:
+            <br><br>
+            <b>1.</b> Strengthen your fundamentals
+            <br>
+            <b>2.</b> Learn ${interests}
+            <br>
+            <b>3.</b> Build practical projects
+            <br>
+            <b>4.</b> Create a portfolio
+            <br>
+            <b>5.</b> Participate in hackathons
+            <br>
+            <b>6.</b> Apply for internships
+            <br><br>
+            Stay consistent rather than trying to learn everything at once. 🚀
+        `;
+
+    }
+
+
+    if (
+        text.includes("project") ||
+        text.includes("projects")
+    ) {
+
+        return `
+            💡 Some project ideas for you:
+            <br><br>
+            • Student Management System
+            <br>
+            • AI Career Recommendation System
+            <br>
+            • Personal Portfolio Website
+            <br>
+            • Quiz Application
+            <br>
+            • Skill Assessment Dashboard
+            <br>
+            • ${career} mini project
+        `;
+
+    }
+
+
+    if (
+        text.includes("skill") ||
+        text.includes("improve")
+    ) {
+
+        return `
+            📈 To improve your skills, ${student.name},
+            focus on practice.
+            <br><br>
+            💻 Code regularly
+            <br>
+            📚 Study concepts
+            <br>
+            🛠️ Build projects
+            <br>
+            🧩 Solve problems
+            <br>
+            🎯 Review your mistakes
+            <br>
+            🏆 Join competitions
+        `;
+
+    }
+
+
+    if (
+        text.includes("career") ||
+        text.includes("job")
+    ) {
+
+        return `
+            🚀 Your current recommended direction is
+            <b>${career}</b>.
+            <br><br>
+            Start by developing your fundamentals,
+            build 3–5 good projects, create a portfolio,
+            and look for beginner-friendly internships.
+        `;
+
+    }
+
+
+    if (
+        text.includes("hello") ||
+        text.includes("hi") ||
+        text.includes("hey")
+    ) {
+
+        return `
+            👋 Hello ${student.name}!
+            <br><br>
+            I'm ready to help you with your career roadmap,
+            projects, skills and learning plan. 🤖
+        `;
+
+    }
+
+
+    return `
+        🤖 Based on your profile, I suggest focusing on
+        <b>${career}</b>.
+        <br><br>
+        Try asking me:
+        <br>
+        "What should I learn?"
+        <br>
+        "Give me project ideas"
+        <br>
+        "How do I improve my skills?"
+        <br>
+        "Explain my roadmap"
+    `;
+
+}
+
+
+/* ==========================================
+   HELPER FUNCTIONS
+========================================== */
+
+function setSkill(barID, scoreID, value) {
+
+    document.getElementById(barID)
+        .style.width = value + "%";
+
+    document.getElementById(scoreID)
+        .textContent = value + "%";
+}
+
+
+function animateNumber(id, target) {
+
+    let current = 0;
+
+    const element =
+        document.getElementById(id);
+
+    const interval =
+        setInterval(() => {
+
+            current += 1;
+
+            element.textContent = current;
+
+            if (current >= target) {
+
+                clearInterval(interval);
+
+            }
+
+        }, 15);
+
+}
+
+
+function formatEnjoy(value) {
+
+    const values = {
+
+        coding: "Coding & Building Things",
+
+        design: "Design & Creativity",
+
+        data: "Working With Data",
+
+        problem: "Solving Problems",
+
+        communication: "Communication & Leadership",
+
+        research: "Research & Learning",
+
+        business: "Business & Entrepreneurship"
+
+    };
+
+    return values[value] || value;
+
+}
+
+
+function escapeHTML(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* ==========================================
+   SAVE / RESET
+========================================== */
+
+function resetData() {
+
+    localStorage.removeItem("careerAIStudent");
+
+    location.reload();
+
+}
+
+
+function showNotification(message) {
+
+    const notification =
+        document.getElementById("notification");
+
+    notification.textContent = message;
+
+    notification.style.display = "block";
+
+    setTimeout(() => {
+
+        notification.style.display = "none";
+
+    }, 3000);
+
+}
+
+
+/* ==========================================
+   LOAD PREVIOUS DATA
+========================================== */
+
+window.addEventListener("load", () => {
+
+    const saved =
+        localStorage.getItem("careerAIStudent");
+
+    if (!saved) return;
+
+
+    try {
+
+        const student =
+            JSON.parse(saved);
+
+
+        document.getElementById("name").value =
+            student.name || "";
+
+        document.getElementById("age").value =
+            student.age || "";
+
+        document.getElementById("education").value =
+            student.education || "";
+
+        document.getElementById("programming").value =
+            student.programming || "";
+
+        document.getElementById("enjoy").value =
+            student.enjoy || "";
+
+        document.getElementById("email").value =
+            student.email || "";
+
+
+        selectedInterests =
+            student.interests || [];
+
+
+        document.querySelectorAll(".interest")
+            .forEach(item => {
+
+                if (
+                    selectedInterests.includes(
+                        item.dataset.interest
+                    )
+                ) {
+
+                    item.classList.add("active");
+
+                }
+
+            });
+
+    } catch(error) {
+
+        console.log("Saved data could not be loaded.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
